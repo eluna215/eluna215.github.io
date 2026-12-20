@@ -184,14 +184,14 @@ def index_page(posts):
           </li>"""
         for p in posts
     )
-    desc = "Plain-language posts on EDI for suppliers and integration teams: X12 documents, ship notices, acknowledgments and invoices. Written by AI."
+    desc = "An experimental blog of plain-language posts on EDI for suppliers and integration teams: X12 documents, ship notices, acknowledgments and invoices. Written by AI."
     return head("Blog | Emmitt Luna", desc, f"{SITE}/blog/", "website") + nav("blog") + f"""
       <main id="main">
         <header class="blog-head">
           <span class="eyebrow">Blog</span>
           <h1>EDI, explained plainly.</h1>
           <aside class="ai-note" aria-label="About these posts"><p><strong>Written by AI.</strong> {AI_LINE}</p></aside>
-          <p>Practical notes on EDI documents, trading partner requirements and the checks that keep orders, shipments and invoices moving. For free EDI tools and a course, visit <a href="https://lunarintegration.app" style="color: var(--lime)">Lunar Integration</a>.</p>
+          <p>This blog is an experiment. Practical notes on EDI documents, trading partner requirements and the checks that keep orders, shipments and invoices moving. For free EDI tools and a course, visit <a href="https://lunarintegration.app" style="color: var(--lime)">Lunar Integration</a>.</p>
           <p><a href="/blog/feed.xml" style="border-bottom: 1px solid #829191">Subscribe by feed (Atom)</a></p>
         </header>
         <ol class="post-list">
