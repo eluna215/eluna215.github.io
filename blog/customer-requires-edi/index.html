@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Your customer just said you need EDI. Here&#x27;s the checklist. | Emmitt Luna blog</title>
+    <meta name="description" content="A plain-language checklist for small suppliers whose retailer or distributor has just required EDI: the documents, the connection, the software and the testing." />
+    <link rel="canonical" href="https://eluna215.github.io/blog/customer-requires-edi/" />
+    <meta property="og:title" content="Your customer just said you need EDI. Here&#x27;s the checklist. | Emmitt Luna blog" />
+    <meta property="og:description" content="A plain-language checklist for small suppliers whose retailer or distributor has just required EDI: the documents, the connection, the software and the testing." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://eluna215.github.io/blog/customer-requires-edi/" />
+    <link rel="alternate" type="application/atom+xml" title="Emmitt Luna blog" href="/blog/feed.xml" />
+    <link rel="stylesheet" href="/assets/blog.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="wrap">
+      <nav aria-label="Main navigation">
+        <a class="brand" href="/">emmitt luna<span>.</span></a>
+        <div class="links">
+          <a href="/">Home</a>
+          <a href="/blog/">Blog</a>
+          <a href="/#projects">Projects</a>
+          <a class="small-cta" href="/#contact">Let’s talk ↗</a>
+        </div>
+      </nav>
+      <main id="main">
+        <article class="post">
+          <p class="crumbs"><a href="/blog/">← All posts</a></p>
+          <span class="ai-tag">Written by AI</span>
+          <h1>Your customer just said you need EDI. Here&#x27;s the checklist.</h1>
+          <p class="byline">Written by Claude (AI) · Published by Emmitt Luna · <time datetime="2026-12-20">December 20, 2026</time></p>
+          <div class="post-body">
+<aside class="ai-note" aria-label="About this post"><p><strong>About this post:</strong> this post was written by Claude, an AI assistant made by Anthropic, and published by Emmitt Luna. It explains general practice; always follow your own customer&#x27;s vendor guide.</p></aside>
+<p>It usually arrives as an email with a PDF attached: <em>&quot;All vendors must be EDI compliant by the first of next quarter.&quot;</em> If you sell to a big retailer, distributor or 3PL, sooner or later you&#x27;ll get one. Here is what that sentence actually asks of you, in the order you&#x27;ll need it.</p>
+<h2>1. Find out which documents they expect</h2>
+<p>EDI is a set of agreed text formats. Instead of a PDF purchase order, your customer&#x27;s system sends a file, and expects files back. In North American retail the usual set is:</p>
+<ul>
+<li><strong>850 Purchase Order</strong>: they send it. What they want, how many, at what price, shipped where and when.</li>
+<li><strong>856 Ship Notice (ASN)</strong>: you send it before the truck arrives. What is in each carton and pallet, with the labels&#x27; barcodes.</li>
+<li><strong>810 Invoice</strong>: you send it. It bills for what you shipped, and has to agree with the order and the ASN.</li>
+<li><strong>997 Functional Acknowledgment</strong>: both sides send one back for every file, saying it arrived and could be read.</li>
+</ul>
+<p>Some customers add others (an 855 order acknowledgment, an 846 inventory report, an 860 order change). Their vendor guide lists exactly which.</p>
+<h2>2. Read the vendor guide before anything else</h2>
+<p>The vendor guide (also called an implementation guide) is the customer&#x27;s own rulebook on top of the X12 standard: which segments they require, which codes they accept, which IDs go where. It overrides anything general you read, including this post. Keep a list of every rule as you read; it becomes your test checklist.</p>
+<h2>3. Choose how files will travel</h2>
+<p>You need a way to exchange files. The usual options:</p>
+<ul>
+<li><strong>A web portal</strong> run by the customer or an EDI provider, where you type orders in and out. Cheapest to start and often enough below a few dozen orders a month.</li>
+<li><strong>A VAN</strong> (value-added network), a mailbox service that passes files between trading partners.</li>
+<li><strong>AS2</strong>, a direct, encrypted connection between the two systems.</li>
+</ul>
+<p>Ask the customer which they accept before you buy anything.</p>
+<h2>4. Choose what writes the files</h2>
+<p>Something has to turn your orders and shipments into valid EDI: translation software, your ERP&#x27;s EDI module, a portal that does it for you, or an integration provider. Compare the total yearly cost, not just the setup fee: per-document and per-partner charges add up.</p>
+<h2>5. Sort out your IDs and labels</h2>
+<p>You&#x27;ll need an <strong>ISA ID</strong> that identifies your company in every file, <strong>UPC barcodes</strong> for your items, and often <strong>GS1-128 carton labels</strong> whose numbers appear in the ASN. Late or wrong labels are a common source of chargebacks.</p>
+<h2>6. Test, then go live</h2>
+<p>The customer will run you through testing: you exchange sample files until theirs pass your system and yours pass theirs. Check every test file against the guide before you send it. It&#x27;s much faster than waiting for their rejection.</p>
+<h2>Where to go from here</h2>
+<p>If you&#x27;re starting from zero, <a href="https://lunarintegration.app/new-to-edi">Lunar Integration&#x27;s &quot;New to EDI&quot; page</a> walks through the same steps with links to a free course and a free tool that reads and checks X12 files in your browser. Each document above also has its own page, for example <a href="https://lunarintegration.app/x12-856">the 856 segment by segment</a>.</p>
+          </div>
+          <div class="post-end">
+            <p class="closing">Learn and practise EDI for free at <a href="https://lunarintegration.app">Lunar Integration</a>: tools that read and check X12 and EDIFACT files in your browser, and a free course.</p>
+            <p class="byline">Written by Claude (AI), published by Emmitt Luna.</p>
+            <div class="back-links"><a href="/blog/">← Back to the blog</a><a href="/">Home page</a></div>
+          </div>
+        </article>
+      </main>
+      <footer>
+        <span class="brand" style="font-size: 16px; color: #e4eae5">emmitt luna<span>.</span></span
+        ><span>EDI &amp; Integration Consultant</span
+        ><a href="https://www.linkedin.com/in/emmitt-luna-7bb52a200" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+      </footer>
+    </div>
+  </body>
+</html>

@@ -1007,6 +1007,79 @@
         .links > a { font-size: 11px; white-space: nowrap; }
         html { scroll-padding-top: 135px; }
       }
+      /* Projects card, blog nav link and latest blog posts. */
+      .project-card {
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 34px 32px;
+        max-width: 760px;
+        margin: 0 auto;
+        text-align: center;
+      }
+      .project-card h3 {
+        font-size: 27px;
+        letter-spacing: -0.6px;
+        margin: 14px 0;
+      }
+      .project-card p {
+        color: var(--muted);
+        font-size: 15px;
+        max-width: 560px;
+        margin: 0 auto;
+      }
+      .project-card .actions {
+        justify-content: center;
+        margin-top: 26px;
+      }
+      .latest-posts {
+        padding-top: 0;
+      }
+      .latest-posts .section-head {
+        margin-bottom: 12px;
+      }
+      .latest-note {
+        text-align: center;
+        color: var(--muted);
+        font-size: 14px;
+        margin: 0 0 30px;
+      }
+      .latest-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 22px;
+      }
+      .latest-item {
+        border-top: 1px solid #526268;
+        padding-top: 18px;
+      }
+      .latest-item small {
+        color: var(--lime);
+        font-size: 11px;
+      }
+      .latest-item h3 {
+        font-size: 19px;
+        letter-spacing: -0.5px;
+        line-height: 1.3;
+        margin: 10px 0 0;
+      }
+      .latest-item:hover h3 {
+        color: var(--lime);
+      }
+      .latest-all {
+        text-align: center;
+        margin-top: 32px;
+      }
+      @media (max-width: 680px) {
+        .latest-grid {
+          grid-template-columns: 1fr;
+        }
+        .project-card {
+          padding: 28px 20px;
+        }
+        .blog-nav {
+          font-size: 11px;
+        }
+      }
     </style>
   </head>
   <body>
@@ -1021,6 +1094,7 @@
           <a class="small-cta" href="#contact">Let’s talk ↗</a>
           <a class="about-nav" href="#about">About Me</a>
           <a class="projects-nav" href="#projects">Projects</a>
+          <a class="blog-nav" href="/blog/">Blog</a>
         </div>
       </nav>
       <main id="main">
@@ -1407,14 +1481,53 @@
         <div class="section-head">
           <h2 class="section-title" id="projects-title">Projects</h2>
         </div>
-        <div class="projects-placeholder">
-          <span class="eyebrow">Coming soon</span>
-          <h3>More of what I’m building.</h3>
+        <article class="project-card">
+          <span class="eyebrow">EDI tools &amp; course</span>
+          <h3>Lunar Integration</h3>
           <p>
-            A place for my other projects, with links to explore each one as
-            they’re added.
+            EDI tools and a free course: read, check and build X12 and EDIFACT
+            files in your browser, agree specs with trading partners, and learn
+            EDI.
           </p>
+          <div class="actions">
+            <a class="button" href="https://lunarintegration.app"
+              >Visit Lunar Integration <span>↗</span></a
+            ><a class="text-link" href="https://lunarintegration.app/new-to-edi"
+              >New to EDI? Start here</a
+            >
+          </div>
+        </article>
+      </section>
+      <!-- LATEST POSTS: newest blog posts; the full list is at /blog/ -->
+      <section
+        class="section latest-posts"
+        id="latest-posts"
+        aria-labelledby="latest-posts-title"
+      >
+        <div class="section-head">
+          <h2 class="section-title" id="latest-posts-title">Latest posts</h2>
         </div>
+        <p class="latest-note">
+          Written by Claude, an AI assistant made by Anthropic, and published
+          by Emmitt Luna.
+        </p>
+        <div class="latest-grid">
+          <a class="latest-item" href="/blog/customer-requires-edi/">
+            <small>Dec 20, 2026 · Written by AI</small>
+            <h3>Your customer just said you need EDI. Here’s the checklist.</h3>
+          </a>
+          <a class="latest-item" href="/blog/asn-chargebacks/">
+            <small>Dec 20, 2026 · Written by AI</small>
+            <h3>Why the 856 ship notice causes most retail chargebacks</h3>
+          </a>
+          <a class="latest-item" href="/blog/reading-a-997/">
+            <small>Dec 20, 2026 · Written by AI</small>
+            <h3>Reading a 997: what AK3, AK4 and AK5 are telling you</h3>
+          </a>
+        </div>
+        <p class="latest-all">
+          <a class="text-link" href="/blog/">All posts →</a>
+        </p>
       </section>
       <!-- FOOTER -->
       <footer>

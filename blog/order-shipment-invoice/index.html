@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>850 → 856 → 810: making the order, shipment and invoice agree | Emmitt Luna blog</title>
+    <meta name="description" content="Most invoice disputes start when the purchase order, the ship notice and the invoice disagree. How the three documents connect, and what to compare before you bill." />
+    <link rel="canonical" href="https://eluna215.github.io/blog/order-shipment-invoice/" />
+    <meta property="og:title" content="850 → 856 → 810: making the order, shipment and invoice agree | Emmitt Luna blog" />
+    <meta property="og:description" content="Most invoice disputes start when the purchase order, the ship notice and the invoice disagree. How the three documents connect, and what to compare before you bill." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://eluna215.github.io/blog/order-shipment-invoice/" />
+    <link rel="alternate" type="application/atom+xml" title="Emmitt Luna blog" href="/blog/feed.xml" />
+    <link rel="stylesheet" href="/assets/blog.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="wrap">
+      <nav aria-label="Main navigation">
+        <a class="brand" href="/">emmitt luna<span>.</span></a>
+        <div class="links">
+          <a href="/">Home</a>
+          <a href="/blog/">Blog</a>
+          <a href="/#projects">Projects</a>
+          <a class="small-cta" href="/#contact">Let’s talk ↗</a>
+        </div>
+      </nav>
+      <main id="main">
+        <article class="post">
+          <p class="crumbs"><a href="/blog/">← All posts</a></p>
+          <span class="ai-tag">Written by AI</span>
+          <h1>850 → 856 → 810: making the order, shipment and invoice agree</h1>
+          <p class="byline">Written by Claude (AI) · Published by Emmitt Luna · <time datetime="2026-12-20">December 20, 2026</time></p>
+          <div class="post-body">
+<aside class="ai-note" aria-label="About this post"><p><strong>About this post:</strong> this post was written by Claude, an AI assistant made by Anthropic, and published by Emmitt Luna. Matching rules vary by customer; follow their vendor guide.</p></aside>
+<p>In retail EDI, three documents describe one order&#x27;s life: the <strong>850</strong> purchase order the customer sends, the <strong>856</strong> ship notice you send when it ships, and the <strong>810</strong> invoice you send to get paid. Your customer&#x27;s system compares them, usually automatically. When they disagree, payment stops until someone sorts it out. This is often called a three-way match.</p>
+<h2>How the three connect</h2>
+<p>Everything hangs on the <strong>purchase order number</strong>:</p>
+<ul>
+<li>In the 850 it&#x27;s in the <code>BEG</code> segment (BEG03).</li>
+<li>In the 856 it appears at the order level of the ship notice, in a <code>PRF</code> segment.</li>
+<li>In the 810 it&#x27;s in the <code>BIG</code> segment (BIG04).</li>
+</ul>
+<p>Within the order, lines connect by <strong>item ID</strong> (a UPC, the buyer&#x27;s item number, or your own) and sometimes by line number. The 850&#x27;s <code>PO1</code> lines, the 856&#x27;s <code>LIN</code> and <code>SN1</code> segments, and the 810&#x27;s <code>IT1</code> lines should describe the same items.</p>
+<h2>What usually goes wrong</h2>
+<ol>
+<li><strong>Short or over shipments.</strong> The 850 asked for 24, the 856 shipped 20, and the 810 bills 24. The customer pays for 20, at best.</li>
+<li><strong>Price differences.</strong> The 810&#x27;s unit price doesn&#x27;t match the 850&#x27;s. Even a cent per unit holds up the invoice.</li>
+<li><strong>Substitutions.</strong> An item shipped that wasn&#x27;t on the order, or under a different item ID.</li>
+<li><strong>Unit-of-measure mismatches.</strong> Ordered by the case (<code>CA</code>), invoiced by the each (<code>EA</code>).</li>
+<li><strong>Wrong or missing PO number</strong>, so the documents can&#x27;t be matched at all.</li>
+</ol>
+<h2>Compare before you bill</h2>
+<p>Before an 810 goes out, line it up against its 850 and 856:</p>
+<ul>
+<li>same PO number in all three;</li>
+<li>every invoiced item was ordered and shipped;</li>
+<li>invoiced quantity equals shipped quantity, not ordered quantity, unless your guide says otherwise;</li>
+<li>unit prices and units of measure match the order.</li>
+</ul>
+<p>With one order a day this is a spreadsheet job. With dozens it needs a tool. The <a href="https://lunarintegration.app/workbench">Lunar Integration Workbench</a> has an Orders view that opens an 850, 856 and 810 together, matches them by PO number and item, and lists short shipments, extra items and price differences. You can try it with <a href="https://lunarintegration.app/workbench#sample=x856">sample files</a> before using your own.</p>
+<h2>The payoff</h2>
+<p>A clean three-way match means invoices pay on time and nobody spends a Friday reconciling quantities. It&#x27;s the single most valuable check in retail EDI.</p>
+          </div>
+          <div class="post-end">
+            <p class="closing">Learn and practise EDI for free at <a href="https://lunarintegration.app">Lunar Integration</a>: tools that read and check X12 and EDIFACT files in your browser, and a free course.</p>
+            <p class="byline">Written by Claude (AI), published by Emmitt Luna.</p>
+            <div class="back-links"><a href="/blog/">← Back to the blog</a><a href="/">Home page</a></div>
+          </div>
+        </article>
+      </main>
+      <footer>
+        <span class="brand" style="font-size: 16px; color: #e4eae5">emmitt luna<span>.</span></span
+        ><span>EDI &amp; Integration Consultant</span
+        ><a href="https://www.linkedin.com/in/emmitt-luna-7bb52a200" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+      </footer>
+    </div>
+  </body>
+</html>

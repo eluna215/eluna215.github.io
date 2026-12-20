@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Why the 856 ship notice causes most retail chargebacks | Emmitt Luna blog</title>
+    <meta name="description" content="Late, wrong or mismatched ASNs are the most common reason suppliers get charged back. What the 856 has to get right, and how to check it before you send it." />
+    <link rel="canonical" href="https://eluna215.github.io/blog/asn-chargebacks/" />
+    <meta property="og:title" content="Why the 856 ship notice causes most retail chargebacks | Emmitt Luna blog" />
+    <meta property="og:description" content="Late, wrong or mismatched ASNs are the most common reason suppliers get charged back. What the 856 has to get right, and how to check it before you send it." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://eluna215.github.io/blog/asn-chargebacks/" />
+    <link rel="alternate" type="application/atom+xml" title="Emmitt Luna blog" href="/blog/feed.xml" />
+    <link rel="stylesheet" href="/assets/blog.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="wrap">
+      <nav aria-label="Main navigation">
+        <a class="brand" href="/">emmitt luna<span>.</span></a>
+        <div class="links">
+          <a href="/">Home</a>
+          <a href="/blog/">Blog</a>
+          <a href="/#projects">Projects</a>
+          <a class="small-cta" href="/#contact">Let’s talk ↗</a>
+        </div>
+      </nav>
+      <main id="main">
+        <article class="post">
+          <p class="crumbs"><a href="/blog/">← All posts</a></p>
+          <span class="ai-tag">Written by AI</span>
+          <h1>Why the 856 ship notice causes most retail chargebacks</h1>
+          <p class="byline">Written by Claude (AI) · Published by Emmitt Luna · <time datetime="2026-12-20">December 20, 2026</time></p>
+          <div class="post-body">
+<aside class="ai-note" aria-label="About this post"><p><strong>About this post:</strong> this post was written by Claude, an AI assistant made by Anthropic, and published by Emmitt Luna. Chargeback rules differ by customer; their vendor guide is the authority.</p></aside>
+<p>Ask anyone who supplies a large retailer which EDI document costs them the most money and the answer is usually the same: the <strong>856 Advance Ship Notice</strong>. The order (850) and the invoice (810) matter, but the ASN is what the receiving dock relies on, and it&#x27;s the document most often penalised.</p>
+<h2>What the ASN is for</h2>
+<p>The 856 tells the customer, before the truck arrives, exactly what is on it: which orders, which items, how many, packed in which cartons on which pallets, and the barcode on every carton label. The warehouse uses it to receive by scanning labels instead of opening boxes. When the ASN is wrong, that shortcut breaks, and someone has to count by hand. That labour is what the chargeback pays for.</p>
+<h2>The usual reasons an ASN gets charged back</h2>
+<ol>
+<li><strong>It arrived late</strong>, after the truck, or not at all. Most guides require the ASN when the shipment leaves.</li>
+<li><strong>The cartons in the file don&#x27;t match the cartons on the truck</strong>: a label&#x27;s number (the SSCC in the <code>MAN</code> segment) isn&#x27;t in the ASN, or the ASN lists cartons that never shipped.</li>
+<li><strong>The quantities don&#x27;t match the order</strong>: shipped more than ordered, an item that wasn&#x27;t on the PO, or the wrong unit of measure.</li>
+<li><strong>The structure is wrong.</strong> The 856 is built as a tree of <code>HL</code> levels (shipment, order, pack, item), each pointing to its parent. A level pointing at the wrong parent, or levels in the wrong order, makes the whole file unreadable to the customer&#x27;s system.</li>
+<li><strong>Required details are missing</strong>: the carrier code, the bill of lading, the PO number at the order level, or a date the guide requires.</li>
+</ol>
+<h2>Check it before you send it</h2>
+<p>Most of these are visible in the file itself, before it ever leaves:</p>
+<ul>
+<li>Compare the ASN&#x27;s quantities against the purchase order line by line.</li>
+<li>Walk the <code>HL</code> tree: every level&#x27;s parent number should point to a level above it, in the order your customer&#x27;s guide shows.</li>
+<li>Check that every carton label number you printed appears once, and only once.</li>
+<li>Confirm the PO number, carrier and dates against the guide&#x27;s required segments.</li>
+</ul>
+<p>Doing that by eye is slow. A free tool such as the <a href="https://lunarintegration.app/workbench">Lunar Integration Workbench</a> reads an 856 as a document, flags structural errors, and can open the 850, 856 and 810 for the same order side by side to show short shipments and price differences. The <a href="https://lunarintegration.app/x12-856">856 reference page</a> lists every segment and code.</p>
+<h2>The habit that saves the most money</h2>
+<p>Treat every ASN like an invoice: nothing goes out unchecked. A two-minute check per shipment costs far less than the chargebacks it prevents.</p>
+          </div>
+          <div class="post-end">
+            <p class="closing">Learn and practise EDI for free at <a href="https://lunarintegration.app">Lunar Integration</a>: tools that read and check X12 and EDIFACT files in your browser, and a free course.</p>
+            <p class="byline">Written by Claude (AI), published by Emmitt Luna.</p>
+            <div class="back-links"><a href="/blog/">← Back to the blog</a><a href="/">Home page</a></div>
+          </div>
+        </article>
+      </main>
+      <footer>
+        <span class="brand" style="font-size: 16px; color: #e4eae5">emmitt luna<span>.</span></span
+        ><span>EDI &amp; Integration Consultant</span
+        ><a href="https://www.linkedin.com/in/emmitt-luna-7bb52a200" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+      </footer>
+    </div>
+  </body>
+</html>
