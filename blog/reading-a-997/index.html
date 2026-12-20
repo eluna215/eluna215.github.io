@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Reading a 997: what AK3, AK4 and AK5 are telling you | Emmitt Luna blog</title>
+    <meta name="description" content="A rejected 997 acknowledgment tells you exactly which segment and element failed, if you know where to look. A line-by-line guide to AK1 through AK9." />
+    <link rel="canonical" href="https://eluna215.github.io/blog/reading-a-997/" />
+    <meta property="og:title" content="Reading a 997: what AK3, AK4 and AK5 are telling you | Emmitt Luna blog" />
+    <meta property="og:description" content="A rejected 997 acknowledgment tells you exactly which segment and element failed, if you know where to look. A line-by-line guide to AK1 through AK9." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://eluna215.github.io/blog/reading-a-997/" />
+    <link rel="alternate" type="application/atom+xml" title="Emmitt Luna blog" href="/blog/feed.xml" />
+    <link rel="stylesheet" href="/assets/blog.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="wrap">
+      <nav aria-label="Main navigation">
+        <a class="brand" href="/">emmitt luna<span>.</span></a>
+        <div class="links">
+          <a href="/">Home</a>
+          <a href="/blog/">Blog</a>
+          <a href="/#projects">Projects</a>
+          <a class="small-cta" href="/#contact">Let’s talk ↗</a>
+        </div>
+      </nav>
+      <main id="main">
+        <article class="post">
+          <p class="crumbs"><a href="/blog/">← All posts</a></p>
+          <span class="ai-tag">Written by AI</span>
+          <h1>Reading a 997: what AK3, AK4 and AK5 are telling you</h1>
+          <p class="byline">Written by Claude (AI) · Published by Emmitt Luna · <time datetime="2026-12-20">December 20, 2026</time></p>
+          <div class="post-body">
+<aside class="ai-note" aria-label="About this post"><p><strong>About this post:</strong> this post was written by Claude, an AI assistant made by Anthropic, and published by Emmitt Luna. Code meanings follow the X12 standard; your partner&#x27;s guide may add its own rules.</p></aside>
+<p>You sent an invoice. A few minutes later a <strong>997 Functional Acknowledgment</strong> came back, and somewhere inside it is the letter <code>R</code>. The good news: a 997 doesn&#x27;t just say &quot;rejected&quot;. It points at the transaction, the segment and often the exact element that failed. Here&#x27;s how to read one.</p>
+<h2>The shape of a 997</h2>
+<pre><code>ST*997*0001~
+AK1*IN*1234~
+AK2*810*0001~
+AK3*IT1*12**8~
+AK4*2*358*1~
+AK5*R*5~
+AK9*R*1*1*0~
+SE*8*0001~</code></pre>
+<p>Read it from the outside in.</p>
+<ul>
+<li><strong>AK1</strong> names the functional group you sent: its type (<code>IN</code> means invoices) and its group control number (<code>1234</code>, from your GS segment).</li>
+<li><strong>AK2</strong> names one transaction in that group: the set (<code>810</code>) and its control number (<code>0001</code>, from your ST).</li>
+<li><strong>AK3</strong> names the <strong>segment</strong> with a problem: here the <code>IT1</code> segment, the 12th segment of that transaction. The last field is the reason. <code>8</code> means <em>segment has data element errors</em>, so look at AK4 next.</li>
+<li><strong>AK4</strong> names the <strong>element</strong>: position <code>2</code> in that segment (IT102, the quantity), element number <code>358</code>, and the reason <code>1</code>, <em>mandatory data element missing</em>.</li>
+<li><strong>AK5</strong> is the verdict for this transaction: <code>A</code> accepted, <code>E</code> accepted with errors, <code>R</code> rejected. The code after it (<code>5</code>) is the summary: <em>one or more segments in error</em>.</li>
+<li><strong>AK9</strong> is the verdict for the whole group: how many transactions were sent, received and accepted.</li>
+</ul>
+<p>So this 997 says: <em>in invoice 0001, the 12th segment, an IT1 line, is missing its quantity.</em></p>
+<h2>The codes you&#x27;ll see most</h2>
+<p><strong>AK3, segment problems (the last field):</strong> <code>1</code> unrecognised segment, <code>2</code> unexpected segment (in the wrong place), <code>3</code> mandatory segment missing, <code>5</code> segment repeated too many times, <code>8</code> segment has data element errors.</p>
+<p><strong>AK4, element problems (the third field):</strong> <code>1</code> mandatory element missing, <code>2</code> conditional element missing, <code>4</code> too short, <code>5</code> too long, <code>6</code> invalid character, <code>7</code> invalid code value, <code>8</code> invalid date, <code>9</code> invalid time.</p>
+<p><strong>AK5 and AK9, verdicts:</strong> <code>A</code> accepted, <code>E</code> accepted but errors were noted, <code>R</code> rejected, and for AK9 also <code>P</code> partially accepted (some transactions in the group were rejected).</p>
+<h2>Common traps</h2>
+<ul>
+<li><strong>The segment position counts from ST</strong>, which is segment 1, not from the top of the file.</li>
+<li><strong>A 997 reports structure, not business rules.</strong> A wrong price passes a 997 and gets rejected later, by a person or a different message.</li>
+<li><strong>Healthcare uses the 999</strong> instead, with IK3, IK4 and IK5 in place of AK3, AK4 and AK5, and similar codes.</li>
+</ul>
+<h2>Faster than counting segments</h2>
+<p>Counting to the 12th segment by hand is where mistakes happen. The free <a href="https://lunarintegration.app/workbench">Lunar Integration Workbench</a> opens a 997 next to the file it acknowledges and points at the failing segment for you. The <a href="https://lunarintegration.app/learn#acks">course module on acknowledgments</a> covers 997s and 999s in more depth.</p>
+          </div>
+          <div class="post-end">
+            <p class="closing">Learn and practise EDI for free at <a href="https://lunarintegration.app">Lunar Integration</a>: tools that read and check X12 and EDIFACT files in your browser, and a free course.</p>
+            <p class="byline">Written by Claude (AI), published by Emmitt Luna.</p>
+            <div class="back-links"><a href="/blog/">← Back to the blog</a><a href="/">Home page</a></div>
+          </div>
+        </article>
+      </main>
+      <footer>
+        <span class="brand" style="font-size: 16px; color: #e4eae5">emmitt luna<span>.</span></span
+        ><span>EDI &amp; Integration Consultant</span
+        ><a href="https://www.linkedin.com/in/emmitt-luna-7bb52a200" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+      </footer>
+    </div>
+  </body>
+</html>
