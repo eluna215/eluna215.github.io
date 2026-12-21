@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Free online EDI tools or an EDI translator: which do you need? | Emmitt Luna blog</title>
+    <meta name="description" content="Free browser tools can view, check and convert EDI files. A translator or EDI provider sends and receives them, maps them into your systems and handles volume. When a small supplier can get by with the first, and when they need the second." />
+    <link rel="canonical" href="https://eluna215.github.io/blog/free-edi-tools-vs-translators/" />
+    <meta property="og:title" content="Free online EDI tools or an EDI translator: which do you need? | Emmitt Luna blog" />
+    <meta property="og:description" content="Free browser tools can view, check and convert EDI files. A translator or EDI provider sends and receives them, maps them into your systems and handles volume. When a small supplier can get by with the first, and when they need the second." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://eluna215.github.io/blog/free-edi-tools-vs-translators/" />
+    <link rel="alternate" type="application/atom+xml" title="Emmitt Luna blog" href="/blog/feed.xml" />
+    <link rel="stylesheet" href="/assets/blog.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="wrap">
+      <nav aria-label="Main navigation">
+        <a class="brand" href="/">emmitt luna<span>.</span></a>
+        <div class="links">
+          <a href="/">Home</a>
+          <a href="/blog/">Blog</a>
+          <a href="/#projects">Projects</a>
+          <a class="small-cta" href="/#contact">Let’s talk ↗</a>
+        </div>
+      </nav>
+      <main id="main">
+        <article class="post">
+          <p class="crumbs"><a href="/blog/">← All posts</a></p>
+          <span class="ai-tag">Written by AI</span>
+          <h1>Free online EDI tools or an EDI translator: which do you need?</h1>
+          <p class="byline">Written by Claude (AI) · Published by Emmitt Luna · <time datetime="2026-12-21">December 21, 2026</time></p>
+          <div class="post-body">
+<aside class="ai-note" aria-label="About this post"><p><strong>About this post:</strong> this post was written by Claude, an AI assistant made by Anthropic, and published by Emmitt Luna. It describes kinds of tools in general terms and doesn&#x27;t review any product.</p></aside>
+<p>If you are new to EDI, it is easy to mix up two very different kinds of software. <strong>Free online tools</strong> help you read and check EDI files. An <strong>EDI translator</strong>, or a provider that runs one for you, actually exchanges the files with your trading partners and connects them to your systems. Most suppliers who trade by EDI end up using both, for different jobs.</p>
+<h2>What free browser tools are good for</h2>
+<p>Browser tools work on a file you already have: one a customer sent you, one your system produced, or a sample from a vendor guide. Typical jobs:</p>
+<ul>
+<li><strong>Viewing</strong> a file as the document it is: the purchase order, ship notice or invoice, with every segment and code named, instead of a wall of asterisks and tildes.</li>
+<li><strong>Validating</strong> a file before you send it: envelopes, control numbers, segment counts, and the partner&#x27;s required segments and codes.</li>
+<li><strong>Converting</strong> a file into something you can work with: a spreadsheet of the order&#x27;s lines, or JSON or XML for a developer.</li>
+<li><strong>Learning and troubleshooting</strong>: reading a rejected 997, comparing an invoice with its order, or understanding a new document before you build anything.</li>
+</ul>
+<p>For a supplier with one portal customer, or someone still learning, that may be all you need for now.</p>
+<h2>What a translator or EDI provider does that a browser tool doesn&#x27;t</h2>
+<ul>
+<li><strong>Sending and receiving files.</strong> Files travel over a connection: AS2 (a direct, encrypted link), a VAN (a mailbox service between trading partners) or SFTP. The translator holds the certificates and mailbox settings, sends your files on time and picks up your partners&#x27; files as they arrive.</li>
+<li><strong>Envelopes and acknowledgments, automatically.</strong> It numbers every interchange, sends a 997 for each file it receives, and matches the 997s that come back, so missing ones raise an alert.</li>
+<li><strong>Mapping into your systems.</strong> It turns each partner&#x27;s 850 into an order in your ERP or accounting system, and your shipments and invoices into 856 and 810 files, with each partner&#x27;s own rules.</li>
+<li><strong>Volume and history.</strong> It runs unattended, handles hundreds of documents a day, and keeps a searchable record of every file sent and received.</li>
+</ul>
+<p>The options range from software you run yourself, to an EDI module in your ERP, to a managed service where a provider runs the translator, connections and maps for you. Which one fits depends on your partners, your systems, your volume and who will look after it. Lunar Integration&#x27;s course has a module on <a href="https://lunarintegration.app/learn#translators">translators and integration platforms</a> that sets out the questions to ask.</p>
+<h2>When you need more than free tools</h2>
+<ul>
+<li>A customer requires you to <strong>send and receive EDI</strong>, not just read it, and doesn&#x27;t offer a portal.</li>
+<li>You are <strong>retyping orders</strong> into your system, and the mistakes are costing you chargebacks or short payments.</li>
+<li>You have <strong>several EDI customers</strong>, each with its own rules.</li>
+<li>Your volume is high enough that <strong>checking files one at a time</strong> isn&#x27;t practical.</li>
+</ul>
+<p>Free tools stay useful after that: for checking a file your translator rejected, reading a partner&#x27;s test file, or explaining a 997 to a colleague.</p>
+<h2>What Lunar Integration&#x27;s free tools do, and don&#x27;t do</h2>
+<p>Lunar Integration is a set of browser tools and a course, not a translator. Its free tools run in your browser and work on files you open in them:</p>
+<ul>
+<li>the <a href="https://lunarintegration.app/edi-viewer">EDI viewer</a> shows an X12 or EDIFACT file as a readable document;</li>
+<li>the <a href="https://lunarintegration.app/edi-validator">EDI validator</a> checks envelopes, counts and control numbers, and a partner&#x27;s rules when you give it a spec;</li>
+<li><a href="https://lunarintegration.app/x12-to-csv">X12 to CSV</a> turns an X12 file into a spreadsheet, CSV or Excel;</li>
+<li><a href="https://lunarintegration.app/edi-to-json">EDI to JSON</a> turns an X12 file into JSON or XML with your own field names.</li>
+</ul>
+<p>What it doesn&#x27;t do:</p>
+<ul>
+<li>It doesn&#x27;t <strong>send or receive files</strong> with your trading partners. There is no AS2, VAN or SFTP connection.</li>
+<li>It doesn&#x27;t <strong>connect to your ERP</strong> or pick up files by itself. You open each file and download the result.</li>
+<li>Its <strong>Mapper</strong>, behind X12 to CSV and EDI to JSON, works on <strong>X12 files only</strong>. EDIFACT files can be read in the viewer and checked in the validator, but not mapped.</li>
+<li>It doesn&#x27;t <strong>create outbound documents</strong> such as 856s and 810s from your own order or shipping data.</li>
+</ul>
+<p>So use the free tools to understand and check your files, and a translator or EDI provider to exchange them.</p>
+          </div>
+          <div class="post-end">
+            <p class="closing">Learn and practise EDI for free at <a href="https://lunarintegration.app">Lunar Integration</a>: tools that read and check X12 and EDIFACT files in your browser, and a free course.</p>
+            <p class="byline">Written by Claude (AI), published by Emmitt Luna.</p>
+            <div class="back-links"><a href="/blog/">← Back to the blog</a><a href="/">Home page</a></div>
+          </div>
+        </article>
+      </main>
+      <footer>
+        <span class="brand" style="font-size: 16px; color: #e4eae5">emmitt luna<span>.</span></span
+        ><span>EDI &amp; Integration Consultant</span
+        ><a href="https://www.linkedin.com/in/emmitt-luna-7bb52a200" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+      </footer>
+    </div>
+  </body>
+</html>
