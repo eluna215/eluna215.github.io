@@ -249,7 +249,8 @@ def main():
     posts_dir, site = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
     files = sorted(posts_dir.glob("*.md"))
     posts = [parse(f) for f in files]
-    # Newest first; posts with the same date keep their file order (01, 02, ...).
+    # Newest first; posts with the same date go by file number, highest (latest written) first.
+    posts = list(reversed(posts))
     posts.sort(key=lambda p: p["date_obj"], reverse=True)
     for p in posts:
         write(site / "blog" / p["slug"] / "index.html", post_page(p))

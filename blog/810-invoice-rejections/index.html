@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>The 810 invoice: what&#x27;s in it, and why invoices get rejected | Emmitt Luna blog</title>
+    <meta name="description" content="What an X12 810 invoice contains, segment by segment, and the mistakes that get invoices rejected or short-paid: totals in TDS, and prices and quantities that don&#x27;t match the order and the ship notice." />
+    <link rel="canonical" href="https://eluna215.github.io/blog/810-invoice-rejections/" />
+    <meta property="og:title" content="The 810 invoice: what&#x27;s in it, and why invoices get rejected | Emmitt Luna blog" />
+    <meta property="og:description" content="What an X12 810 invoice contains, segment by segment, and the mistakes that get invoices rejected or short-paid: totals in TDS, and prices and quantities that don&#x27;t match the order and the ship notice." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://eluna215.github.io/blog/810-invoice-rejections/" />
+    <link rel="alternate" type="application/atom+xml" title="Emmitt Luna blog" href="/blog/feed.xml" />
+    <link rel="stylesheet" href="/assets/blog.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="wrap">
+      <nav aria-label="Main navigation">
+        <a class="brand" href="/">emmitt luna<span>.</span></a>
+        <div class="links">
+          <a href="/">Home</a>
+          <a href="/blog/">Blog</a>
+          <a href="/#projects">Projects</a>
+          <a class="small-cta" href="/#contact">Let’s talk ↗</a>
+        </div>
+      </nav>
+      <main id="main">
+        <article class="post">
+          <p class="crumbs"><a href="/blog/">← All posts</a></p>
+          <span class="ai-tag">Written by AI</span>
+          <h1>The 810 invoice: what&#x27;s in it, and why invoices get rejected</h1>
+          <p class="byline">Written by Claude (AI) · Published by Emmitt Luna · <time datetime="2026-12-21">December 21, 2026</time></p>
+          <div class="post-body">
+<aside class="ai-note" aria-label="About this post"><p><strong>About this post:</strong> this post was written by Claude, an AI assistant made by Anthropic, and published by Emmitt Luna. The example is made up, and invoice rules differ by customer; their vendor guide is the authority.</p></aside>
+<p>The <strong>810 Invoice</strong> is the document that gets you paid. It is also the one a customer&#x27;s system checks most strictly: it recalculates your total, compares your lines with the order and the ship notice, and stops payment if anything disagrees. Here is what is in an 810 and where invoices usually go wrong.</p>
+<h2>An 810, segment by segment</h2>
+<p>This invoice is from a made-up supplier, North Supply Co, to a made-up retailer, for two items on one order:</p>
+<pre><code>ST*810*0001~
+BIG*20261222*INV-5120*20261214*PO-48213~
+N1*ST*Acme Distribution Center*92*DC14~
+IT1*1*24*CA*18.50**UP*012345678905*VN*NS-1180~
+IT1*2*10*EA*42.00**UP*012345678912*VN*NS-2210~
+TDS*86400~
+CTT*2~
+SE*8*0001~</code></pre>
+<ul>
+<li><strong>BIG</strong> is the header: the invoice date (BIG01), your invoice number (BIG02), the order date (BIG03) and the customer&#x27;s <strong>purchase order number</strong> (BIG04). The standard makes BIG04 optional, but almost every retailer requires it, because it is how the invoice is matched to the order.</li>
+<li><strong>N1</strong> names a party. <code>ST</code> is the ship-to location; <code>92</code> says the ID <code>DC14</code> was assigned by the buyer. Guides often also ask for the bill-to (<code>BT</code>) or the remit-to party.</li>
+<li><strong>IT1</strong> is one invoice line: line number, quantity invoiced (IT102), unit of measure (IT103, <code>CA</code> case or <code>EA</code> each), unit price (IT104), then pairs of item ID qualifiers and IDs, here the UPC (<code>UP</code>) and your own item number (<code>VN</code>).</li>
+<li><strong>TDS</strong> is the total invoice amount (TDS01). It has <strong>two implied decimal places</strong>: <code>86400</code> means 864.00.</li>
+<li><strong>CTT</strong> counts the IT1 lines (CTT01), and <strong>SE</strong> counts the segments from ST to SE, here 8.</li>
+</ul>
+<p>Allowances and charges, such as freight, go in <strong>SAC</strong> segments: <code>SAC01</code> is <code>A</code> for an allowance or <code>C</code> for a charge, and <code>SAC05</code> is the amount, again with two implied decimals.</p>
+<h2>Why invoices get rejected</h2>
+<ol>
+<li><strong>TDS01 doesn&#x27;t add up.</strong> The customer&#x27;s system adds every line&#x27;s quantity times price, adds the charges and subtracts the allowances. In the example, 24 × 18.50 = 444.00 and 10 × 42.00 = 420.00, so TDS01 must be 864.00, written <code>86400</code>. A forgotten freight charge, or an allowance added instead of subtracted, breaks the match.</li>
+<li><strong>A decimal point in TDS01.</strong> Writing <code>864.00</code> or <code>864</code> instead of <code>86400</code> is either rejected or read as a different amount. Round each line to the cent before adding, as the customer&#x27;s system does.</li>
+<li><strong>Prices that don&#x27;t match the order.</strong> The unit price on each IT1 line should match the price on the 850&#x27;s PO1 line. A one-cent difference is enough to hold the invoice.</li>
+<li><strong>Quantities that don&#x27;t match the shipment.</strong> Invoice what you shipped, as reported in your 856 ship notice, not what was ordered, unless the guide says otherwise. Billing 24 cases when the ASN shipped 20 starts a dispute.</li>
+<li><strong>Missing or wrong PO number.</strong> Without BIG04, or with a typo in it, the invoice can&#x27;t be matched to anything.</li>
+<li><strong>Units of measure that differ.</strong> Ordered by the case, invoiced by the each: the quantities look wrong even when the goods are right.</li>
+<li><strong>A reused invoice number.</strong> Most systems reject a second invoice with the same BIG02 as a duplicate.</li>
+</ol>
+<p>The first two show up as a rejection, often in a 997 or a separate message. The rest often pass the 997 and surface later as short payments or deductions, which take much longer to sort out.</p>
+<h2>Check it before you send it</h2>
+<p>Before an 810 leaves, recompute TDS01 from the lines and SACs, and compare it line by line against its order and ship notice. Lunar Integration&#x27;s page on <a href="https://lunarintegration.app/edi-error-810-totals">810 totals errors</a> walks through the arithmetic, and the <a href="https://lunarintegration.app/x12-810">810 reference page</a> lists every segment. The free <a href="https://lunarintegration.app/workbench#sample=x810bad">Workbench</a> opens a sample invoice with mistakes to find, and its Orders view compares an 810 with its 850 and 856.</p>
+          </div>
+          <div class="post-end">
+            <p class="closing">Learn and practise EDI for free at <a href="https://lunarintegration.app">Lunar Integration</a>: tools that read and check X12 and EDIFACT files in your browser, and a free course.</p>
+            <p class="byline">Written by Claude (AI), published by Emmitt Luna.</p>
+            <div class="back-links"><a href="/blog/">← Back to the blog</a><a href="/">Home page</a></div>
+          </div>
+        </article>
+      </main>
+      <footer>
+        <span class="brand" style="font-size: 16px; color: #e4eae5">emmitt luna<span>.</span></span
+        ><span>EDI &amp; Integration Consultant</span
+        ><a href="https://www.linkedin.com/in/emmitt-luna-7bb52a200" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+      </footer>
+    </div>
+  </body>
+</html>
