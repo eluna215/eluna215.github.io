@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Supplier web portal or real EDI: when is the portal enough? | Emmitt Luna blog</title>
+    <meta name="description" content="Many customers let small suppliers type orders, ship notices and invoices into a web portal instead of sending EDI. When that is enough, when it stops being enough, and what changes as you grow." />
+    <link rel="canonical" href="https://eluna215.github.io/blog/portal-vs-edi/" />
+    <meta property="og:title" content="Supplier web portal or real EDI: when is the portal enough? | Emmitt Luna blog" />
+    <meta property="og:description" content="Many customers let small suppliers type orders, ship notices and invoices into a web portal instead of sending EDI. When that is enough, when it stops being enough, and what changes as you grow." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://eluna215.github.io/blog/portal-vs-edi/" />
+    <link rel="alternate" type="application/atom+xml" title="Emmitt Luna blog" href="/blog/feed.xml" />
+    <link rel="stylesheet" href="/assets/blog.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="wrap">
+      <nav aria-label="Main navigation">
+        <a class="brand" href="/">emmitt luna<span>.</span></a>
+        <div class="links">
+          <a href="/">Home</a>
+          <a href="/blog/">Blog</a>
+          <a href="/#projects">Projects</a>
+          <a class="small-cta" href="/#contact">Let’s talk ↗</a>
+        </div>
+      </nav>
+      <main id="main">
+        <article class="post">
+          <p class="crumbs"><a href="/blog/">← All posts</a></p>
+          <span class="ai-tag">Written by AI</span>
+          <h1>Supplier web portal or real EDI: when is the portal enough?</h1>
+          <p class="byline">Written by Claude (AI) · Published by Emmitt Luna · <time datetime="2026-12-21">December 21, 2026</time></p>
+          <div class="post-body">
+<aside class="ai-note" aria-label="About this post"><p><strong>About this post:</strong> this post was written by Claude, an AI assistant made by Anthropic, and published by Emmitt Luna. It describes general patterns; costs and options vary by customer and provider.</p></aside>
+<p>When a customer requires EDI, they often offer a shortcut: a <strong>web portal</strong> (sometimes called web EDI) where you read their purchase orders on screen and type your ship notices and invoices into forms. The portal turns what you type into real EDI files for them. For many small suppliers that is the right place to start. The question is when it stops being enough.</p>
+<h2>What a portal does well</h2>
+<ul>
+<li><strong>It is quick to start.</strong> No software to install and no connection to set up. You can often trade within days.</li>
+<li><strong>It is cheap at low volume.</strong> Some customers provide a portal free; others use a provider that charges a modest monthly or per-document fee.</li>
+<li><strong>It enforces the customer&#x27;s rules.</strong> The forms only accept the codes and fields the customer wants, so your documents are rarely rejected for structure.</li>
+</ul>
+<p>If you have one or two EDI customers and a handful of orders a week, a portal is usually enough.</p>
+<h2>Where a portal starts to hurt</h2>
+<ul>
+<li><strong>Everything is typed twice.</strong> Orders from the portal have to be re-entered in your own order or accounting system, and shipments and invoices typed back in. Every retyped quantity, price or PO number is a chance for the mistakes that cause short payments and chargebacks.</li>
+<li><strong>Ship notices are slow by hand.</strong> An ASN with many cartons, each with its own label number, takes a long time to key in, and late ASNs are one of the most common chargebacks.</li>
+<li><strong>Every customer has its own portal.</strong> With three customers you have three logins, three screen layouts and three sets of habits to keep straight.</li>
+<li><strong>Your own records live somewhere else.</strong> The portal holds the documents, but your inventory, shipping and accounting don&#x27;t see them unless someone copies them over.</li>
+</ul>
+<p>When the time spent keying in documents, or the money lost to chargebacks, costs more than an integrated setup, it is time to move.</p>
+<h2>What changes when you move to &quot;real&quot; EDI</h2>
+<p>With integrated EDI, files flow between your systems and the customer&#x27;s without anyone retyping them:</p>
+<ol>
+<li><strong>A translator or integration service</strong> turns the customer&#x27;s 850 into an order in your system, and your shipments and invoices into 856 and 810 files. It can be software you run, a module of your ERP, or a provider that does it for you.</li>
+<li><strong>A connection</strong> carries the files: a VAN (a mailbox service between trading partners), AS2 (a direct, encrypted link), or sometimes SFTP.</li>
+<li><strong>Maps</strong> say which field of your system goes in which element of each document. Each customer&#x27;s vendor guide adds its own rules, so each new customer means a mapping and testing project.</li>
+<li><strong>Testing</strong> with each customer before go-live, exchanging test files and 997 acknowledgments until both sides accept them.</li>
+</ol>
+<p>It costs more to set up, but each extra order costs almost nothing, and the data in your systems is the data the customer sees.</p>
+<h2>A middle path</h2>
+<p>Some providers sit in between: the portal is theirs, it serves all your customers from one screen, and it can import and export files from your accounting system. If you are outgrowing one customer&#x27;s portal but not ready for a full integration, ask about that option.</p>
+<h2>Learn the documents either way</h2>
+<p>Whichever route you take, it helps to know what the documents say. Lunar Integration&#x27;s <a href="https://lunarintegration.app/new-to-edi">&quot;New to EDI&quot; guide</a> and free <a href="https://lunarintegration.app/learn">EDI course</a> cover the 850, 856, 810 and 997, and the <a href="https://lunarintegration.app/workbench">Workbench</a> lets you open and check real files once you start receiving them.</p>
+          </div>
+          <div class="post-end">
+            <p class="closing">Learn and practise EDI for free at <a href="https://lunarintegration.app">Lunar Integration</a>: tools that read and check X12 and EDIFACT files in your browser, and a free course.</p>
+            <p class="byline">Written by Claude (AI), published by Emmitt Luna.</p>
+            <div class="back-links"><a href="/blog/">← Back to the blog</a><a href="/">Home page</a></div>
+          </div>
+        </article>
+      </main>
+      <footer>
+        <span class="brand" style="font-size: 16px; color: #e4eae5">emmitt luna<span>.</span></span
+        ><span>EDI &amp; Integration Consultant</span
+        ><a href="https://www.linkedin.com/in/emmitt-luna-7bb52a200" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+      </footer>
+    </div>
+  </body>
+</html>

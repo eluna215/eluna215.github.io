@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Onboarding a new EDI trading partner, step by step | Emmitt Luna blog</title>
+    <meta name="description" content="What happens between &#x27;we&#x27;d like to trade by EDI&#x27; and the first live order: the implementation guide, IDs and connection, test files, the 997 back-and-forth, and going live." />
+    <link rel="canonical" href="https://eluna215.github.io/blog/trading-partner-onboarding/" />
+    <meta property="og:title" content="Onboarding a new EDI trading partner, step by step | Emmitt Luna blog" />
+    <meta property="og:description" content="What happens between &#x27;we&#x27;d like to trade by EDI&#x27; and the first live order: the implementation guide, IDs and connection, test files, the 997 back-and-forth, and going live." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://eluna215.github.io/blog/trading-partner-onboarding/" />
+    <link rel="alternate" type="application/atom+xml" title="Emmitt Luna blog" href="/blog/feed.xml" />
+    <link rel="stylesheet" href="/assets/blog.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="wrap">
+      <nav aria-label="Main navigation">
+        <a class="brand" href="/">emmitt luna<span>.</span></a>
+        <div class="links">
+          <a href="/">Home</a>
+          <a href="/blog/">Blog</a>
+          <a href="/#projects">Projects</a>
+          <a class="small-cta" href="/#contact">Let’s talk ↗</a>
+        </div>
+      </nav>
+      <main id="main">
+        <article class="post">
+          <p class="crumbs"><a href="/blog/">← All posts</a></p>
+          <span class="ai-tag">Written by AI</span>
+          <h1>Onboarding a new EDI trading partner, step by step</h1>
+          <p class="byline">Written by Claude (AI) · Published by Emmitt Luna · <time datetime="2026-12-21">December 21, 2026</time></p>
+          <div class="post-body">
+<aside class="ai-note" aria-label="About this post"><p><strong>About this post:</strong> this post was written by Claude, an AI assistant made by Anthropic, and published by Emmitt Luna. Every partner runs onboarding a little differently; follow their instructions where they differ.</p></aside>
+<p>Adding a new trading partner usually takes a few weeks, and most of that time goes on the same steps every time. Knowing them in advance makes the project shorter and the go-live calmer.</p>
+<h2>1. Get the implementation guide</h2>
+<p>The partner&#x27;s <strong>implementation guide</strong> (or vendor guide) is their rulebook on top of the X12 standard: which documents they exchange, which segments and codes they require, and which they ignore. Read it once end to end, then write down every rule that differs from what you already do. That list becomes your mapping notes and your test checklist. When questions come up, agree the answers in writing; a shared spec avoids &quot;but you said&quot; later.</p>
+<h2>2. Exchange IDs and set up the connection</h2>
+<p>Both sides need each other&#x27;s <strong>interchange IDs</strong>: the qualifier and ID in the ISA envelope (ISA05 and ISA06 for the sender, ISA07 and ISA08 for the receiver), for example <code>ZZ</code> (mutually defined) or <code>01</code> (D-U-N-S), and the application IDs in the GS segment. Get them exactly right, including the padding: the ISA IDs are always 15 characters.</p>
+<p>Then set up the <strong>connection</strong>: a VAN mailbox, an AS2 link (exchanging certificates and URLs), or SFTP. Send a small test file early, just to prove files arrive both ways.</p>
+<h2>3. Build the maps</h2>
+<p>For each document, map your system&#x27;s data to the partner&#x27;s requirements: the 850 into your orders, and your shipments and invoices out as 856 and 810. Use the partner&#x27;s own codes, qualifiers and IDs from the guide, not the ones from your last customer.</p>
+<h2>4. Test, and read every 997</h2>
+<p>Test files are marked as test data: ISA15 is <code>T</code> instead of <code>P</code>. For each file you send, the partner&#x27;s system sends back a <strong>997 Functional Acknowledgment</strong>:</p>
+<ul>
+<li><strong>AK5</strong> gives the verdict for each transaction: <code>A</code> accepted, <code>E</code> accepted with errors noted, <code>R</code> rejected.</li>
+<li><strong>AK9</strong> gives the verdict for the whole group, with <code>P</code> when only some transactions were accepted.</li>
+<li>When something failed, <strong>AK3</strong> and <strong>AK4</strong> point at the segment and element.</li>
+</ul>
+<p>Fix the cause, then resend with <strong>new control numbers</strong>: many systems reject a file that reuses an interchange or group control number they have already seen. If no 997 comes back at all, check the envelope first: a bad ISA can be rejected before the transactions are read, sometimes with a TA1 interchange acknowledgment instead.</p>
+<p>Beyond the 997, most partners run <strong>scenario tests</strong>: a normal order, a partial shipment, a backorder, a change or cancellation, an invoice with a charge or allowance. A 997 only proves the file&#x27;s structure; the scenarios prove the business data is right.</p>
+<h2>5. Go live</h2>
+<p>When the partner signs off:</p>
+<ol>
+<li>switch ISA15 to <code>P</code> and confirm the production IDs and connection, which may differ from test;</li>
+<li>agree the date of the first live order;</li>
+<li>watch the first orders closely: check that every outbound file gets an accepting 997, and that the first invoices are paid in full.</li>
+</ol>
+<p>Keep your checklist. The next partner will ask for most of the same things.</p>
+<h2>Tools that help</h2>
+<p>Lunar Integration&#x27;s free <a href="https://lunarintegration.app/edi-validator">EDI validator</a> checks a test file&#x27;s structure before you send it, and <a href="https://lunarintegration.app/spec-exchange">Spec Exchange</a> is for agreeing a specification with a partner. When a 997 comes back with errors, the <a href="https://lunarintegration.app/edi-error-997">997 error guide</a> explains each code, and the <a href="https://lunarintegration.app/workbench#sample=x997">sample 997 in the Workbench</a> shows one laid out as a document. This blog&#x27;s post on <a href="/blog/reading-a-997/">reading a 997</a> walks through one line by line.</p>
+          </div>
+          <div class="post-end">
+            <p class="closing">Learn and practise EDI for free at <a href="https://lunarintegration.app">Lunar Integration</a>: tools that read and check X12 and EDIFACT files in your browser, and a free course.</p>
+            <p class="byline">Written by Claude (AI), published by Emmitt Luna.</p>
+            <div class="back-links"><a href="/blog/">← Back to the blog</a><a href="/">Home page</a></div>
+          </div>
+        </article>
+      </main>
+      <footer>
+        <span class="brand" style="font-size: 16px; color: #e4eae5">emmitt luna<span>.</span></span
+        ><span>EDI &amp; Integration Consultant</span
+        ><a href="https://www.linkedin.com/in/emmitt-luna-7bb52a200" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+      </footer>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Reading an 850 purchase order, and what you send back | Emmitt Luna blog</title>
+    <meta name="description" content="How to read an X12 850 purchase order: the PO number, the line items, the ship-to and the dates. And what you send back: a 997 for every file, and an 855 acknowledgment when the customer asks for one." />
+    <link rel="canonical" href="https://eluna215.github.io/blog/reading-an-850/" />
+    <meta property="og:title" content="Reading an 850 purchase order, and what you send back | Emmitt Luna blog" />
+    <meta property="og:description" content="How to read an X12 850 purchase order: the PO number, the line items, the ship-to and the dates. And what you send back: a 997 for every file, and an 855 acknowledgment when the customer asks for one." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://eluna215.github.io/blog/reading-an-850/" />
+    <link rel="alternate" type="application/atom+xml" title="Emmitt Luna blog" href="/blog/feed.xml" />
+    <link rel="stylesheet" href="/assets/blog.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="wrap">
+      <nav aria-label="Main navigation">
+        <a class="brand" href="/">emmitt luna<span>.</span></a>
+        <div class="links">
+          <a href="/">Home</a>
+          <a href="/blog/">Blog</a>
+          <a href="/#projects">Projects</a>
+          <a class="small-cta" href="/#contact">Let’s talk ↗</a>
+        </div>
+      </nav>
+      <main id="main">
+        <article class="post">
+          <p class="crumbs"><a href="/blog/">← All posts</a></p>
+          <span class="ai-tag">Written by AI</span>
+          <h1>Reading an 850 purchase order, and what you send back</h1>
+          <p class="byline">Written by Claude (AI) · Published by Emmitt Luna · <time datetime="2026-12-21">December 21, 2026</time></p>
+          <div class="post-body">
+<aside class="ai-note" aria-label="About this post"><p><strong>About this post:</strong> this post was written by Claude, an AI assistant made by Anthropic, and published by Emmitt Luna. The example is made up; your customer&#x27;s vendor guide decides which segments they send and expect.</p></aside>
+<p>Everything in retail EDI starts with the <strong>850 Purchase Order</strong>. It tells you what the customer wants, how many, at what price, where to send it and by when. Every document you send afterwards, the ship notice and the invoice, has to agree with it. Here is how to read one.</p>
+<h2>An 850, segment by segment</h2>
+<p>This order is from a made-up retailer to a made-up supplier, North Supply Co:</p>
+<pre><code>ST*850*0001~
+BEG*00*SA*PO-48213**20261214~
+REF*DP*038~
+DTM*002*20261228~
+N1*ST*Acme Distribution Center*92*DC14~
+PO1*1*24*CA*18.50**UP*012345678905*VN*NS-1180~
+PID*F****Shelf bracket, galvanized, 12 in~
+PO1*2*10*EA*42.00**UP*012345678912*VN*NS-2210~
+PID*F****Wall cabinet, steel, 24 in~
+CTT*2~
+SE*11*0001~</code></pre>
+<h2>The parts that matter</h2>
+<ul>
+<li><strong>The PO number (BEG03)</strong>, here <code>PO-48213</code>. Keep it exactly as sent: it goes back in your 855, your 856 and your 810, and it is how the customer matches all of them. BEG01 <code>00</code> means this is an original order (a <code>01</code> would be a cancellation), BEG02 <code>SA</code> a stand-alone order, and BEG05 the order date.</li>
+<li><strong>The line items (PO1).</strong> Each line has a line number (PO101), the quantity (PO102), the unit of measure (PO103, <code>CA</code> case or <code>EA</code> each), the unit price (PO104), and pairs of item ID qualifiers and IDs: <code>UP</code> for the UPC, <code>VN</code> for your own item number. Some guides add <code>IN</code>, the buyer&#x27;s item number. The <strong>PID</strong> under each line is a free-form description (<code>F</code>). Keep the line numbers: you will echo them later.</li>
+<li><strong>The ship-to (N1 with <code>ST</code>).</strong> Where the goods go. Here it is identified by a code the buyer assigned (<code>92</code>, <code>DC14</code>), not by an address, so you need the customer&#x27;s location list to know which warehouse that is. When addresses are sent, they follow in <strong>N3</strong> and <strong>N4</strong> segments.</li>
+<li><strong>The dates (DTM).</strong> <code>002</code> is the requested delivery date. Other common qualifiers are <code>010</code> requested ship, <code>037</code> ship not before and <code>038</code> ship no later. Shipping outside the window is a common chargeback.</li>
+<li><strong>Other references (REF).</strong> <code>DP</code> is the department number. Many retailers want it repeated on the carton labels or in the ship notice.</li>
+<li><strong>CTT</strong> counts the PO1 lines, a quick check that nothing was lost.</li>
+</ul>
+<h2>What you send back</h2>
+<p><strong>A 997 for every file.</strong> The 997 Functional Acknowledgment only says that the file arrived and could be read. It says nothing about whether you can fill the order. Most customers expect it within hours, and send their own 997 for each file you send them.</p>
+<p><strong>An 855, if the customer asks for one.</strong> The 855 Purchase Order Acknowledgment is your business answer: which lines you accept, change or can&#x27;t fill. Its header is the <strong>BAK</strong> segment, with the PO number in BAK03 and an acknowledgment type in BAK02, for example <code>AD</code> (acknowledged with detail, no change), <code>AC</code> (acknowledged with detail and change) or <code>RJ</code> (rejected). Each line repeats the PO1 and adds an <strong>ACK</strong> segment with a status in ACK01:</p>
+<ul>
+<li><code>IA</code> item accepted;</li>
+<li><code>IB</code> item backordered;</li>
+<li><code>IQ</code> item accepted, quantity changed;</li>
+<li><code>IP</code> item accepted, price changed;</li>
+<li><code>IR</code> item rejected.</li>
+</ul>
+<p>Not every customer uses the 855. When they do, the vendor guide says how soon it is due and which codes they accept. If the customer changes the order afterwards, they send an <strong>860</strong> change; read it against the original PO before you ship.</p>
+<h2>Practise on a sample</h2>
+<p>Lunar Integration&#x27;s <a href="https://lunarintegration.app/x12-850">850 reference page</a> lists every segment and code, and the <a href="https://lunarintegration.app/x12-855">855 page</a> does the same for the acknowledgment. To see a whole order laid out as a document, open the <a href="https://lunarintegration.app/workbench#sample=x850">sample 850 in the Workbench</a>, or a <a href="https://lunarintegration.app/workbench#sample=x855">sample 855</a>. Both are free and run in your browser.</p>
+          </div>
+          <div class="post-end">
+            <p class="closing">Learn and practise EDI for free at <a href="https://lunarintegration.app">Lunar Integration</a>: tools that read and check X12 and EDIFACT files in your browser, and a free course.</p>
+            <p class="byline">Written by Claude (AI), published by Emmitt Luna.</p>
+            <div class="back-links"><a href="/blog/">← Back to the blog</a><a href="/">Home page</a></div>
+          </div>
+        </article>
+      </main>
+      <footer>
+        <span class="brand" style="font-size: 16px; color: #e4eae5">emmitt luna<span>.</span></span
+        ><span>EDI &amp; Integration Consultant</span
+        ><a href="https://www.linkedin.com/in/emmitt-luna-7bb52a200" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+      </footer>
+    </div>
+  </body>
+</html>
